@@ -1,84 +1,12 @@
-<!DOCTYPE html>
-<html lang="ru" data-theme="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0f172a">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <title>Ставки — калькулятор</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header class="header">
-    <div class="header-content">
-      <h1>Калькулятор ставок</h1>
-      <div class="header-actions">
-        <button id="themeBtn" class="icon-btn">🌙</button>
-        <button id="installBtn" class="icon-btn hidden">📲</button>
-      </div>
-    </div>
-  </header>
-  <main class="main">
-    <section class="card">
-      <h2>Параметры</h2>
-      <div class="mode-selector">
-        <button class="mode-btn active" data-mode="growth">Рост ставки</button>
-        <button class="mode-btn" data-mode="profit">Целевая прибыль</button>
-        <button class="mode-btn" data-mode="win">Целевой выигрыш</button>
-      </div>
-      <div class="params-grid">
-        <label data-show-modes="growth"><span>Начальная ставка, ₽</span>
-          <input type="number" id="startBet" value="10" min="1" step="1"></label>
-        <label data-show-modes="growth profit win"><span>Рост, ×</span>
-          <input type="number" id="growthRate" value="1.25" min="1" step="0.01"></label>
-        <label data-show-modes="profit"><span>Прибыль на шаге 1, ₽</span>
-          <input type="number" id="targetProfit" value="42" min="1" step="1"></label>
-        <label data-show-modes="win"><span>Выигрыш на шаге 1, ₽</span>
-          <input type="number" id="targetWin" value="52" min="1" step="1"></label>
-        <label><span>Кэф выигрыша</span>
-          <input type="number" id="multiplier" value="5.2" min="1.01" step="0.1"></label>
-        <label><span>Кол-во шагов</span>
-          <input type="number" id="steps" value="28" min="1" max="100" step="1"></label>
-      </div>
-      <div class="params-actions">
-        <button id="calcBtn" class="btn primary">Рассчитать</button>
-        <button id="presetBtn" class="btn">Пресет из таблицы</button>
-        <button id="resetBtn" class="btn">Сбросить</button>
-      </div>
-    </section>
-    <section class="summary">
-      <div class="stat"><span class="stat-label">Потрачено</span><span class="stat-value" id="sumSpent">—</span></div>
-      <div class="stat"><span class="stat-label">Прибыль</span><span class="stat-value profit" id="sumProfit">—</span></div>
-      <div class="stat"><span class="stat-label">Макс. ставка</span><span class="stat-value" id="sumMax">—</span></div>
-      <div class="stat"><span class="stat-label">Шагов</span><span class="stat-value" id="sumSteps">—</span></div>
-      <div class="stat"><span class="stat-label">Ср. рост</span><span class="stat-value" id="sumGrowth">—</span></div>
-    </section>
-    <section class="card table-card">
-      <div class="table-header">
-        <h2>Таблица</h2>
-        <label class="toggle"><input type="checkbox" id="editMode"><span>Ручной ввод</span></label>
-      </div>
-      <div class="table-wrap">
-        <table id="betTable">
-          <thead><tr><th>№</th><th>Ставка</th><th>Потрачено</th><th>Выигрыш</th><th>Прибыль</th><th>Время</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </section>
-    <section class="card">
-      <h2>Стратегии</h2>
-      <div class="actions-grid">
-        <button id="saveBtn" class="btn">💾 Сохранить</button>
-        <button id="loadBtn" class="btn">📂 Загрузить</button>
-        <button id="exportBtn" class="btn">📤 Экспорт JSON</button>
-        <button id="importBtn" class="btn">📥 Импорт JSON</button>
-        <input type="file" id="importFile" accept=".json" hidden>
-      </div>
-      <div id="savedList" class="saved-list"></div>
-    </section>
-  </main>
-  <div id="toast" class="toast"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="ru" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f172a"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><title>Ставки — калькулятор</title><link rel="stylesheet" href="styles.css"></head><body>
+<header class="header"><div class="header-content"><h1>Калькулятор ставок</h1><div class="header-actions"><button id="updateBtn" class="icon-btn" title="Обновить">🔄</button><button id="themeBtn" class="icon-btn">🌙</button><button id="installBtn" class="icon-btn hidden">📲</button></div></div></header>
+<main class="main">
+<section class="card"><h2>Параметры</h2><div class="mode-selector"><button class="mode-btn active" data-mode="growth">Рост ставки</button><button class="mode-btn" data-mode="profit">Целевая прибыль</button><button class="mode-btn" data-mode="win">Целевой выигрыш</button></div><div class="params-grid"><label data-show-modes="growth"><span>Начальная ставка, ₽</span><input type="number" id="startBet" value="10" min="1"></label><label data-show-modes="growth profit win"><span>Рост, ×</span><input type="number" id="growthRate" value="1.25" min="1" step="0.01"></label><label data-show-modes="profit"><span>Прибыль шаг 1, ₽</span><input type="number" id="targetProfit" value="42" min="1"></label><label data-show-modes="win"><span>Выигрыш шаг 1, ₽</span><input type="number" id="targetWin" value="52" min="1"></label><label><span>Кэф</span><input type="number" id="multiplier" value="5.2" min="1.01" step="0.1"></label><label><span>Шагов</span><input type="number" id="steps" value="28" min="1" max="100"></label><label><span>Округление, ₽</span><select id="rounding"><option value="1">1 ₽</option><option value="5">5 ₽</option><option value="10">10 ₽</option><option value="50">50 ₽</option><option value="100">100 ₽</option><option value="500">500 ₽</option></select></label><label><span>Депозит, ₽</span><input type="number" id="deposit" value="200000" min="0" step="1000"></label></div>
+<div class="quick-mults"><span>Кэф:</span><button type="button" class="chip" data-mult="2">×2</button><button type="button" class="chip" data-mult="3">×3</button><button type="button" class="chip" data-mult="4">×4</button><button type="button" class="chip" data-mult="5.2">×5.2</button></div><div class="params-actions"><button id="calcBtn" class="btn primary">Рассчитать</button><button id="presetBtn" class="btn">Пресет</button><button id="resetBtn" class="btn">Сброс</button></div></section>
+<section class="live-card"><div><span class="live-label">СЕЙЧАС СТАВИТЬ · шаг <span id="liveStepNum">1</span> из <span id="liveStepsTotal">28</span></span><div class="live-amount" id="liveBetValue">10 ₽</div><div class="live-meta" id="liveMeta">—</div></div><div class="live-actions"><button id="copyBetBtn" class="btn">📋 Копировать</button><button id="loseBtn" class="btn danger">❌ Проигрыш +1</button><button id="winBtn" class="btn success">✅ Выигрыш</button></div></section>
+<div id="warnings" class="warnings"></div>
+<section class="summary"><div class="stat"><span class="stat-label">Потрачено</span><span class="stat-value" id="sumSpent">—</span></div><div class="stat"><span class="stat-label">Прибыль</span><span class="stat-value profit" id="sumProfit">—</span></div><div class="stat"><span class="stat-label">Макс. ставка</span><span class="stat-value" id="sumMax">—</span></div><div class="stat"><span class="stat-label">Шагов</span><span class="stat-value" id="sumSteps">—</span></div><div class="stat"><span class="stat-label">Ср. рост</span><span class="stat-value" id="sumGrowth">—</span></div><div class="stat"><span class="stat-label">По депозиту</span><span class="stat-value" id="sumDeposit">—</span></div></section>
+<section class="card"><div class="table-header"><h2>График</h2><label class="toggle"><input type="checkbox" id="logScale"><span>Лог. шкала</span></label></div><div class="chart-legend"><span class="leg leg-bet">Ставка</span><span class="leg leg-spent">Потрачено</span><span class="leg leg-profit">Прибыль</span></div><div class="chart-wrap"><svg id="chart" viewBox="0 0 800 220"></svg></div></section>
+<section class="card"><div class="table-header"><h2>Таблица</h2><label class="toggle"><input type="checkbox" id="editMode"><span>Ручной ввод</span></label></div><div class="table-wrap"><table id="betTable"><thead><tr><th>№</th><th>Ставка</th><th>Потрачено</th><th>Выигрыш</th><th>Прибыль</th><th>Время</th></tr></thead><tbody></tbody></table></div></section>
+<section class="card"><h2>Стратегии</h2><div class="actions-grid"><button id="saveBtn" class="btn">💾 Сохранить</button><button id="loadBtn" class="btn">📂 Загрузить</button><button id="exportBtn" class="btn">📤 JSON</button><button id="exportCsvBtn" class="btn">📊 CSV</button><button id="importBtn" class="btn">📥 Импорт</button><input type="file" id="importFile" accept=".json" hidden></div><div id="savedList" class="saved-list"></div></section>
+</main><div id="toast" class="toast"></div><script src="app.js"></script></body></html>
